@@ -37,3 +37,10 @@ elseif &filetype == 'mkd'
             exec "!firefox %.html &"
 endif
     endfunc
+
+
+======================
+双系统时间不对的问题，3条命令解决：
+sudo apt-get install ntpdate
+sudo ntpdate time.windows.com
+sudo hwclock --localtime --systohc
