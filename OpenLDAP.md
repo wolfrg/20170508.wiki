@@ -19,6 +19,7 @@ https://github.com/judasn/Linux-Tutorial/blob/master/LDAP-Install-And-Settings.m
 https://www.ibm.com/developerworks/cn/linux/1406_liulz_pamopenldap/index.html
 http://www.linuxidc.com/Linux/2017-10/147562.htm?hmsr=toutiao.io
 
+下面这篇文章里面指出了CentOS 6 和CentOS 7中配置文件slapd.conf 模板的区别
 https://blog.mallux.me/2017/03/03/openldap/
 
 
