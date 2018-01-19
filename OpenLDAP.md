@@ -5,7 +5,8 @@ https://zhuanlan.zhihu.com/p/21364666
 视频地址：
 https://v.qq.com/x/page/h0307xb5d0u.html
 百度网盘也有
-
+官方doc：
+http://www.openldap.org/doc/
 
 python安装LDAP库：
 pip install ldap
