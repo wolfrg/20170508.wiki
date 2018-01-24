@@ -99,8 +99,10 @@ basedomain.ldif  chdomain.ldif  chrootpw.ldif
 5.导入默认的基础配置：
 for i in /etc/openldap/schema/*.ldif; do ldapadd -Y EXTERNAL -H ldapi:/// -f $i; done
 
-
-
+========
+遇到问题：phpLDAPadmin 访问不了，暂停下来。参考下面的文章
+https://myanbin.github.io/post/openldap-in-centos-7.html
+=================
 
 
 
