@@ -62,3 +62,80 @@ openldap install configure error bdb/hdb berkeleydb not available
 export CPPFLAGS="-I/usr/local/BDB/include"
 export LDFLAGS="-L/usr/local/BDB/lib"
 export LD_LIBRARY_PATH="/usr/local/BDB/lib"
+
+
+实际配置步骤和遇到的问题：
+1.配置数据库：
+
+2.设置OpenLDAP管理员：
+执行命令slappasswd,提示输入密码，生成加密的密码，后面回用到。
+slappasswd 
+New password: 
+Re-enter new password: 
+{SSHA}s2LI+P3kkwKWVWSWDaaRvZQKGSG8N0gD
+
+3.创建一个临时的配置目录：
+mkdir /root/my_ldif ; cd /root/my_ldif
+vim  chrootpw.ldif
+文件内容：
+dn: olcDatabase={0}config,cn=config                                                                                            
+changetype: modify
+add: olcRootPW
+olcRootPW: {SSHA}s2LI+P3kkwKWVWSWDaaRvZQKGSG8N0gD
+4.导入配置：
+[root@mydocker my_ldif]# ldapadd -Y  EXTERNAL -H ldapi:/// -f chrootpw.ldif 
+SASL/EXTERNAL authentication started
+SASL username: gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth
+SASL SSF: 0
+modifying entry "olcDatabase={0}config,cn=config                                                                                            "
+
+[root@mydocker my_ldif]# PWD
+-bash: PWD: 未找到命令
+[root@mydocker my_ldif]# pwd
+/root/my_ldif
+[root@mydocker my_ldif]# ls
+basedomain.ldif  chdomain.ldif  chrootpw.ldif
+[root@mydocker my_ldif]# 
+5.导入默认的基础配置：
+for i in /etc/openldap/schema/*.ldif; do ldapadd -Y EXTERNAL -H ldapi:/// -f $i; done
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+参考https://blog.mallux.me/2017/03/03/openldap/#more 文章中的cat <<EOF | ldapadd -Y EXTERNAL -H ldapi:/// 这步不理解，应该是先生成一个
