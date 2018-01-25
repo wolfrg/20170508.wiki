@@ -116,7 +116,7 @@ Alias /ldapadmin /usr/share/phpldapadmin/htdocs
   <IfModule mod_authz_core.c>
     # Apache 2.4
     Require local
-    Require ip 192.168.0.133  #不加子网掩码对单个IP生效，
+    Require ip 192.168.0.133  #不加子网掩码对单个IP生效，加掩码对整个网段生效。
   </IfModule>
   <IfModule !mod_authz_core.c>
     # Apache 2.2
