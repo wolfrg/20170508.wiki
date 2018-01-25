@@ -105,6 +105,7 @@ phpLDAPadmin 访问不了，暂停下来。参考下面的文章
 https://myanbin.github.io/post/openldap-in-centos-7.html
 
 问题解决：
+phpldapadmin配置文件
 vim /etc/httpd/conf.d/phpldapadmin.conf
 
 Alias /phpldapadmin /usr/share/phpldapadmin/htdocs
@@ -127,15 +128,14 @@ Alias /ldapadmin /usr/share/phpldapadmin/htdocs
     Allow from ::1
   </IfModule>
 </Directory>
-
-
-
 =================
 
-
-配置文件：
+openLDAP配置文件：
 /usr/local/openldap-2.4.45/etc/openldap/slapd.conf
 
+禁止匿名用户登陆：
+openLDAP配置文件中添加：
+disallow        bind_anon
 
 
 
