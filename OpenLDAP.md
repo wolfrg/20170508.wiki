@@ -24,7 +24,7 @@ https://blog.mallux.me/2017/03/03/openldap/
 
 
 ----------------------------------------------------------------------
-源码安装：
+采用源码安装：
 Libraries have been installed in:
    /usr/local/BDB/lib
 
@@ -100,11 +100,41 @@ basedomain.ldif  chdomain.ldif  chrootpw.ldif
 for i in /etc/openldap/schema/*.ldif; do ldapadd -Y EXTERNAL -H ldapi:/// -f $i; done
 
 ========
-遇到问题：phpLDAPadmin 访问不了，暂停下来。参考下面的文章
+遇到问题：
+phpLDAPadmin 访问不了，暂停下来。参考下面的文章
 https://myanbin.github.io/post/openldap-in-centos-7.html
+
+问题解决：
+vim /etc/httpd/conf.d/phpldapadmin.conf
+
+Alias /phpldapadmin /usr/share/phpldapadmin/htdocs
+Alias /ldapadmin /usr/share/phpldapadmin/htdocs
+#Alias /ldapadmin /var/www/html/phpldapadmin/htdocs
+#Alias /ldapadmin /var/www/html/phpldapadmin/htdocs
+
+<Directory /usr/share/phpldapadmin/htdocs>
+  <IfModule mod_authz_core.c>
+    # Apache 2.4
+    Require local
+    Require ip 192.168.0.133  #不加子网掩码对单个IP生效，
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    # Apache 2.2
+    Order Deny,Allow
+    Deny from all
+    Allow from 127.0.0.1
+    #Allow from 192.168.0.0/255.255.255.0
+    Allow from ::1
+  </IfModule>
+</Directory>
+
+
+
 =================
 
 
+配置文件：
+/usr/local/openldap-2.4.45/etc/openldap/slapd.conf
 
 
 
